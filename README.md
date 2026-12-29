@@ -1,6 +1,6 @@
 # Reasoning Search with Process Reward Models
 
-An evaluation of test-time reasoning strategies for CS 5326 Advanced Generative AI and Agents.
+An evaluation of test-time reasoning strategies.
 
 ## Approach
 
@@ -20,4 +20,5 @@ The included 50-problem GSM8K evaluation reports 30% accuracy for greedy decodin
 
 ## Running
 
-Install dependencies from `requirements.txt`. Full evaluation requires GPU resources for the generator and judge. Run `python run_all.py` in a suitable environment. The original assignment notes are in [docs/assignment-readme.md](docs/assignment-readme.md).
+Install dependencies from `requirements.txt`. Full evaluation requires GPU resources for the generator and judge. Run `python run_all.py` in a suitable environment. Additional implementation notes are in [docs/assignment-readme.md](docs/assignment-readme.md).
+
