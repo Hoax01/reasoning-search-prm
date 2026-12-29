@@ -2,6 +2,24 @@
 
 An evaluation of test-time reasoning strategies.
 
+## Setup and running
+
+Use Python 3.11 or newer. Install a compatible PyTorch build for your CUDA environment, then install the remaining dependencies.
+
+```bash
+python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+# Windows PowerShell instead
+# .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run_all.py --help
+```
+
+The included `outputs/per_problem.jsonl` contains the completed benchmark. Running `python run_all.py` resumes from it and regenerates summary files. For a fresh experiment, work in a separate copy and run `python run_all.py --no-resume`. This flag removes the existing per-problem checkpoint in that copy.
+
+Fresh evaluation downloads Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct from Hugging Face. The script requires two CUDA GPUs with at least 4 and 7 GiB respectively, or one with at least 12 GiB. The judge uses 4-bit quantization. The Kaggle notebook provides the original GPU workflow.
+
 ## Approach
 
 The implementation compares greedy decoding, self-consistency and process-reward-guided search. It extracts reasoning steps and answers, judges individual steps, and compares path aggregation strategies.
